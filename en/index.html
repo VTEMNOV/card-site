@@ -1,0 +1,613 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TEMNOV[analytics] - AI, automation and marketing for clinics</title>
+<meta name="description" content="TEMNOV[analytics] - AI front desks, automation, marketing and app development for private clinics and service businesses. Built by a clinic owner - for owners.">
+<meta property="og:type" content="website"><meta property="og:locale" content="en_US">
+<meta property="og:title" content="TEMNOV[analytics] - your business loses leads, we win them back with AI">
+<meta property="og:description" content="TEMNOV[analytics] - AI front desks, automation, marketing and app development for private clinics and service businesses. Built by a clinic owner - for owners.">
+<meta property="og:image" content="../assets/portrait.jpg">
+<meta name="theme-color" content="#F6F1EA">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F1EA} :root{--sp:220px} a{color:#8A5E33} h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;margin:0;font-weight:500} .mono{font-family:'JetBrains Mono',monospace;text-transform:uppercase} html{scroll-behavior:smooth} ::selection{background:#E4D6C4}
+@keyframes rise{from{opacity:0;transform:translateY(30%)}to{opacity:1;transform:none}} @keyframes drift{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(60px,-40px) scale(1.12)}66%{transform:translate(-50px,30px) scale(.94)}} @keyframes marquee{to{transform:translateX(-50%)}} @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}} @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(138,94,51,.45)}50%{box-shadow:0 0 0 9px rgba(138,94,51,0)}} @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+@keyframes loop{0%{opacity:0;transform:translateY(8px)}6%,88%{opacity:1;transform:none}100%{opacity:0}} @keyframes blink{50%{opacity:0}} @keyframes grow{0%{transform:scaleX(0)}40%,100%{transform:scaleX(1)}} @keyframes swapA{0%,45%{opacity:1}50%,95%{opacity:.15}100%{opacity:1}} @keyframes swapB{0%,45%{opacity:.15}50%,95%{opacity:1}100%{opacity:.15}} @keyframes orbit{to{offset-distance:100%}} @keyframes spin{to{transform:rotate(360deg)}} @keyframes slot{0%,30%{background:#2AABEE;color:#FFFFFF}34%,100%{background:#F1F3F5;color:#1F2328}} .slot{animation:slot 8s infinite}
+@keyframes cur{0%,8%{transform:translate(75px,205px)}16%,24%{transform:translate(92px,246px)}32%,40%{transform:translate(92px,330px)}50%,58%{transform:translate(355px,322px)}66%,72%{transform:translate(457px,322px)}82%,88%{transform:translate(1252px,432px)}96%,100%{transform:translate(75px,205px)}}
+.w{display:inline-block;opacity:0;animation:rise 1.2s cubic-bezier(.2,.8,.2,1) forwards} .blob{position:absolute;border-radius:50%;-webkit-mask-image:radial-gradient(closest-side,#000,rgba(0,0,0,.5) 45%,transparent);mask-image:radial-gradient(closest-side,#000,rgba(0,0,0,.5) 45%,transparent);animation:drift 22s ease-in-out infinite;pointer-events:none;will-change:transform} .grain{position:fixed;inset:0;pointer-events:none;z-index:70;background-image:url(../assets/grain.png);background-size:180px 180px;opacity:.55;mix-blend-mode:multiply} .rv{opacity:0;transform:translateY(48px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)} .rv.in{opacity:1;transform:none}
+.msg{opacity:0;animation:loop 9s ease infinite both}.caret{animation:blink 1s step-end infinite}.dot{animation:pulse 2.4s infinite}.float{animation:float 6s ease-in-out infinite}.grow{transform-origin:left;animation:grow 4s ease-out infinite}.swapA{animation:swapA 5s infinite}.swapB{animation:swapB 5s infinite}.cur{animation:cur 12s ease-in-out infinite}.track{animation:marquee 60s linear infinite}
+.drop{position:absolute;left:0;top:0;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50% 50% 50% 0;background:#C0553F;box-shadow:0 0 10px rgba(192,85,63,.6);offset-path:path("M150,40 A80,80 0 1 1 149.9,40");offset-rotate:0deg;animation:orbit 6s linear infinite}
+.pebble{position:relative;overflow:hidden;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;color:#2B2420;font-weight:500;border-radius:999px;background:linear-gradient(180deg,#F1E9DE,#E6DACB);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 -1px 0 rgba(120,90,60,.08),0 18px 40px -18px rgba(90,64,40,.35);transition:color .5s,box-shadow .5s}.pebble::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(135deg,#A8784A,#8A5E33);border-radius:inherit;transform:scale(0);transition:transform .6s cubic-bezier(.2,.9,.2,1)}.pebble:hover{color:#FBF8F3;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 18px 40px -16px rgba(138,94,51,.55)}.pebble:active::before{transform:scale(1.02)}.pebble:active{color:#FBF8F3}.pebble:hover::before{transform:scale(1.02)}
+.uline{text-decoration:none;color:#2B2420;background:linear-gradient(#8A5E33,#8A5E33) left bottom/0 1px no-repeat;padding-bottom:4px;transition:background-size .5s cubic-bezier(.2,.9,.2,1)}.uline:hover{background-size:100% 1px}
+.tile .tvis{transition:transform .8s cubic-bezier(.2,.9,.2,1),border-radius .8s}.tile:hover .tvis{transform:scale(.97);border-radius:56px !important} .svc{transition:background .5s,padding .5s cubic-bezier(.2,.9,.2,1)} .svc:hover{background:#EFE6DA;padding-left:40px !important} .svc .arr{display:inline-block;opacity:0;transform:translateX(-8px);transition:all .4s}.svc:hover .arr{opacity:1;transform:none}
+.fq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:26px 0;font:500 30px/1.2 'Cormorant Garamond',Georgia,serif;color:#2B2420;min-height:44px}.fq summary::-webkit-details-marker{display:none}.fq p{margin:0;padding:0 0 26px;color:#7A6E64;font-size:17px;line-height:1.7;max-width:720px}.pm{color:#8A5E33;font-family:Inter,sans-serif;font-size:22px;transition:transform .4s}.fq[open] .pm{transform:rotate(45deg)}
+table.cmp{width:100%;min-width:720px;border-collapse:separate;border-spacing:0 6px;font-size:16px}table.cmp td,table.cmp th{padding:22px 26px;text-align:left}table.cmp td:first-child{border-radius:20px 0 0 20px}table.cmp td:last-child{border-radius:0 20px 20px 0}table.cmp tr td{background:#F1E9DE}
+input[type=range]{width:100%;accent-color:#8A5E33;height:28px}
+@supports (animation-timeline:view()){.wl{color:#DCCFBF;animation:lit linear both;animation-timeline:view()} @keyframes lit{to{color:#2B2420}} .hz{animation:hz linear both;animation-timeline:--cases;animation-range:contain 0% contain 100%} @keyframes hz{to{transform:translateX(calc(-100% + min(100vw,1440px) - 64px))}} .px{animation:px linear both;animation-timeline:view()} @keyframes px{from{transform:translateY(-70px) scale(1.12)}to{transform:translateY(70px) scale(1)}} .bar{position:fixed;top:0;left:0;right:0;height:2px;background:#B08A68;transform-origin:left;animation:barg linear both;animation-timeline:scroll(root);z-index:60} @keyframes barg{from{transform:scaleX(0)}} .zoom{animation:zoom linear both;animation-timeline:view();animation-range:entry 0% cover 50%} @keyframes zoom{from{transform:scale(.82);border-radius:80px}}}
+@supports not (animation-timeline:view()){.pin{height:auto !important}.pin>div{position:static !important;height:auto !important}.hzw{overflow-x:auto}}
+.burger{display:none;width:44px;height:44px;border:0;border-radius:50%;background:#2B2420;cursor:pointer;flex:none;position:relative}.burger i{position:absolute;left:14px;right:14px;height:1.5px;background:#F6F1EA;transition:transform .4s cubic-bezier(.2,.9,.2,1),top .4s}.burger i:first-child{top:18px}.burger i:last-child{top:25px}.burger.x i:first-child{top:21.5px;transform:rotate(45deg)}.burger.x i:last-child{top:21.5px;transform:rotate(-45deg)}
+.sheet{position:fixed;inset:0;z-index:45;background:rgba(246,241,234,.97);display:flex;flex-direction:column;justify-content:center;padding:100px 32px 40px;gap:4px;opacity:0;visibility:hidden;transition:opacity .45s,visibility .45s}.sheet.open{opacity:1;visibility:visible}.sheet a{display:block;font:500 44px/1.15 'Cormorant Garamond',Georgia,serif;color:#2B2420;text-decoration:none;padding:6px 0;opacity:0;transform:translateY(24px);transition:opacity .5s,transform .6s cubic-bezier(.2,.9,.2,1)}.sheet.open a{opacity:1;transform:none}.sheet.open a:nth-child(2){transition-delay:.05s}.sheet.open a:nth-child(3){transition-delay:.1s}.sheet.open a:nth-child(4){transition-delay:.15s}.sheet.open a:nth-child(5){transition-delay:.2s}.sheet.open a:nth-child(6){transition-delay:.25s}.sheet.open a:nth-child(7){transition-delay:.3s}
+.tnum{font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1;padding-bottom:6px}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@media (max-width:760px){:root{--sp:104px}.burger{display:block}.desk{display:none !important}.island{display:none !important}.navmenu{display:none !important}nav{max-width:calc(100vw - 24px) !important;width:calc(100vw - 24px);box-sizing:border-box;justify-content:space-between}
+.pin{height:auto !important}.pin>div{position:static !important;height:auto !important;padding:var(--sp) 0;gap:32px !important}.hz{animation:none !important;transform:none !important;height:auto !important;gap:18px !important;padding-right:20px}.hzw{overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:0 20px 14px !important;scrollbar-width:none}.hzw::-webkit-scrollbar{display:none}.tile{flex:0 0 84vw !important;scroll-snap-align:center}.tile .tvis{min-height:0 !important;flex:none !important}.tile .tvis>*{zoom:.78}.tile h3{font-size:28px !important}
+.px,.zoom{animation:none !important}.blob{animation:none}.res{grid-template-columns:1fr !important}.team{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:28px 16px !important}.tnum{font-size:52px !important}.mag{width:160px !important;height:160px !important}
+table.cmp{min-width:0 !important}table.cmp thead{display:none}table.cmp tr{display:grid;grid-template-columns:1fr;margin-bottom:12px;border-radius:24px;overflow:hidden}table.cmp td{border-radius:0 !important;padding:12px 20px !important}table.cmp td:first-child{font-weight:600;color:#2B2420 !important;padding-top:20px !important}table.cmp td:not(:first-child)::before{content:attr(data-l);display:block;font:500 10px/1.4 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:#8A5E33;margin-bottom:2px}table.cmp td:last-child{padding-bottom:20px !important}}
+@media (max-width:760px){.path{grid-template-columns:repeat(3,minmax(0,1fr)) !important}}
+@media (hover:none){.mag{animation:breathe 3s ease-in-out infinite}}
+@media (max-width:760px){.ph{flex:0 0 auto !important;width:min(320px,86vw);margin:0 auto !important}.svcw{min-width:0 !important}.svc{grid-template-columns:1fr !important;gap:6px !important;padding:24px 8px !important}.svc span{text-align:left !important}}
+@media (prefers-reduced-motion:reduce){*{animation:none !important}.w,.msg{opacity:1}}
+</style>
+</head>
+<body>
+<template id="tpl">
+<div style="font-family: Inter, system-ui, sans-serif; color: #2B2420; background: #F6F1EA; min-width: 0; overflow-x: clip; position: relative">
+<div class="bar" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<header style="position: fixed; top: 20px; left: 0; right: 0; z-index: 50; display: flex; justify-content: center; pointer-events: none">
+<nav aria-label="Main menu" onMouseEnter="{{navOpen}}" onMouseLeave="{{navClose}}" style="pointer-events: auto; display: flex; align-items: center; gap: 6px; padding: 6px 6px 6px 22px; background: rgba(246,241,234,0.62); backdrop-filter: blur(22px) saturate(1.2); -webkit-backdrop-filter: blur(22px) saturate(1.2); border-radius: 999px; box-shadow: 0 24px 60px -24px rgba(90,64,40,0.35); transition: all .7s cubic-bezier(.2,.9,.2,1); max-width: {{navW}}; overflow: hidden; white-space: nowrap">
+<a href="#top" style="font-family: Inter, sans-serif; font-size: 15px; font-weight: 700; letter-spacing: .06em; color: #2B2420; text-decoration: none; flex: none">TEMNOV<span style="color: #8A5E33">[analytics]</span></a>
+<div class="island" style="flex: none; display: flex; align-items: center; gap: 8px; padding: 0 8px; opacity: {{islandOp}}; width: {{islandW}}; overflow: hidden; transition: all .6s cubic-bezier(.2,.9,.2,1)"><span class="dot" style="width: 6px; height: 6px; border-radius: 50%; background: #8A5E33; flex: none"></span><span style="font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 17px; color: #7A6E64">{{sectionName}}</span></div>
+<div class="navmenu" style="position: relative; display: flex; flex: none; opacity: {{menuOp}}; width: {{menuW}}; overflow: hidden; transition: all .7s cubic-bezier(.2,.9,.2,1)">
+<div aria-hidden="true" style="position: absolute; top: 4px; bottom: 4px; left: 0; width: 104px; border-radius: 999px; background: rgba(176,138,104,0.16); transform: translateX({{hoverX}}); opacity: {{hoverOp}}; transition: transform .55s cubic-bezier(.3,1.6,.4,1), opacity .3s"></div>
+<a href="#cases" onMouseEnter="{{navHover0}}" style="position: relative; z-index: 1; width: 104px; text-align: center; padding: 12px 0; font-size: 14px; text-decoration: none; color: #2B2420">Products</a><a href="#calc" onMouseEnter="{{navHover1}}" style="position: relative; z-index: 1; width: 104px; text-align: center; padding: 12px 0; font-size: 14px; text-decoration: none; color: #2B2420">Calculator</a><a href="#services" onMouseEnter="{{navHover2}}" style="position: relative; z-index: 1; width: 104px; text-align: center; padding: 12px 0; font-size: 14px; text-decoration: none; color: #2B2420">Services</a><a href="#founder" onMouseEnter="{{navHover3}}" style="position: relative; z-index: 1; width: 104px; text-align: center; padding: 12px 0; font-size: 14px; text-decoration: none; color: #2B2420">Team</a><a href="#faq" onMouseEnter="{{navHover4}}" style="position: relative; z-index: 1; width: 104px; text-align: center; padding: 12px 0; font-size: 14px; text-decoration: none; color: #2B2420">FAQ</a>
+</div>
+<a href="../" class="lang" aria-label="Русская версия" style="flex: none; min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; font: 600 12px/1 'JetBrains Mono', monospace; letter-spacing: .12em; color: #8A5E33; text-decoration: none">RU</a><a href="#contacts" class="pebble" style="flex: none; padding: 12px 22px; font-size: 14px">Let’s talk</a>
+<button type="button" class="{{burgerCls}}" aria-label="Menu" aria-expanded="{{mobOpen}}" onClick="{{toggleMob}}"><i></i><i></i></button>
+</nav>
+</header>
+<div class="{{sheetCls}}" aria-hidden="{{sheetHidden}}"><a href="#cases" onClick="{{closeMob}}">Products</a><a href="#results" onClick="{{closeMob}}">Results</a><a href="#calc" onClick="{{closeMob}}">Calculator</a><a href="#audit" onClick="{{closeMob}}">Free audit</a><a href="#founder" onClick="{{closeMob}}">Team</a><a href="#services" onClick="{{closeMob}}">Services & pricing</a><a href="#faq" onClick="{{closeMob}}">FAQ</a><div style="margin-top: 28px; display: flex; flex-direction: column; gap: 10px; font-size: 16px"><a href="../" style="font: 600 14px 'JetBrains Mono', monospace; letter-spacing: .12em; color: #2B2420; opacity: 1; transform: none">RU - Русская версия</a><a href="https://t.me/Valerii_temnov" style="font: 500 16px Inter, sans-serif; color: #8A5E33; opacity: 1; transform: none">Message on Telegram →</a><a href="tel:+79995227652" style="font: 400 16px Inter, sans-serif; color: #7A6E64; opacity: 1; transform: none">+7 999 522-76-52</a></div></div>
+
+<section id="top" data-name="Home" onMouseMove="{{heroMove}}" style="position: relative; min-height: min(100vh, 960px); display: flex; align-items: center; overflow: hidden">
+<div class="blob" aria-hidden="true" style="width: 620px; height: 620px; left: -160px; top: -120px; background: #EADBC7"></div>
+<div class="blob" aria-hidden="true" style="width: 520px; height: 520px; right: -120px; top: 120px; background: #E4CBB0; animation-delay: -8s"></div>
+<div class="blob" aria-hidden="true" style="width: 460px; height: 460px; left: 40%; bottom: -220px; background: #F1E4D3; animation-delay: -14s"></div>
+<canvas ref="{{canvasRef}}" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%"></canvas>
+<div style="position: relative; width: 100%; max-width: 1240px; margin: 0 auto; padding: 170px 32px 130px; display: flex; flex-wrap: wrap; align-items: center; gap: 72px">
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 36px">
+<div class="mono w" style="animation-delay: .05s; display: flex; align-items: center; gap: 12px; font-size: 11px; letter-spacing: .18em; color: #8A5E33"><span class="dot" style="width: 6px; height: 6px; border-radius: 50%; background: #8A5E33"></span>For private clinics and service businesses</div>
+<h1 style="font-size: clamp(56px, 8vw, 124px); line-height: .92; letter-spacing: -0.025em; color: #2B2420"><span class="w" style="animation-delay: 0.20s">Your</span> <span class="w" style="animation-delay: 0.30s">business</span> <span class="w" style="animation-delay: 0.40s">loses leads.</span> <br><span class="w" style="animation-delay: 0.55s; font-style: italic; color: #8A5E33">We</span> <span class="w" style="animation-delay: 0.65s; font-style: italic; color: #8A5E33">win</span> <span class="w" style="animation-delay: 0.75s; font-style: italic; color: #8A5E33">them back</span> <span class="w" style="animation-delay: 0.85s; font-style: italic; color: #8A5E33">with AI.</span> </h1>
+<p class="w" style="animation-delay: 1s; margin: 0; font-size: 20px; line-height: 1.65; color: #7A6E64; max-width: 520px">An AI front desk that never misses a patient. Ads that count money, not clicks. Apps that sell on their own. Built by a clinic owner - for owners.</p>
+<div class="w" style="animation-delay: 1.2s; display: flex; flex-wrap: wrap; align-items: center; gap: 32px">
+<a href="#audit" class="pebble" style="padding: 20px 34px; font-size: 16px">Free 30-minute audit</a>
+<a href="#calc" class="uline" style="font-size: 16px">Calculate your losses →</a>
+</div>
+</div>
+<div class="w" style="animation-delay: .7s; flex: 1 1 360px; max-width: 410px; perspective: 1200px">
+<div ref="{{tiltRef}}" style="background: rgba(251,248,243,0.75); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-radius: 36px; box-shadow: 0 50px 100px -40px rgba(90,64,40,0.35); overflow: hidden; transition: transform .3s ease-out">
+<div style="display: flex; align-items: center; justify-content: space-between; padding: 20px 24px">
+<div style="display: flex; align-items: center; gap: 12px"><div style="width: 38px; height: 38px; border-radius: 50%; background: linear-gradient(135deg, #D8BC9C, #8A5E33); color: #FBF8F3; display: flex; align-items: center; justify-content: center; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 20px; font-style: italic">S</div><div><div style="font-weight: 600; font-size: 15px">Snezhana</div><div style="font-size: 12px; color: #8A5E33">AI front desk · online 24/7</div></div></div>
+<div class="mono" style="font-size: 10px; letter-spacing: .14em; color: #7A6E64">Demo</div>
+</div>
+<div style="padding: 8px 24px 26px; display: flex; flex-direction: column; gap: 12px; font-size: 15px; line-height: 1.5">
+<div class="msg mono" style="animation-delay: .2s; text-align: center; font-size: 10px; color: #7A6E64">23:47</div>
+<div class="msg" style="animation-delay: .5s; align-self: flex-end; background: #E4D6C4; padding: 12px 16px; border-radius: 20px 20px 6px 20px; max-width: 78%">My tooth hurts - can I come in tomorrow?</div>
+<div class="msg" style="animation-delay: 1.4s; align-self: flex-start; background: #FFFFFF; padding: 12px 16px; border-radius: 20px 20px 20px 6px; max-width: 82%">Sorry to hear that. There’s a 10:30 slot with a dentist tomorrow. Shall I book you?</div>
+<div class="msg" style="animation-delay: 2.3s; align-self: flex-end; background: #E4D6C4; padding: 12px 16px; border-radius: 20px 20px 6px 20px">Yes</div>
+<div class="msg" style="animation-delay: 3.1s; align-self: flex-start; background: #FFFFFF; padding: 12px 16px; border-radius: 20px 20px 20px 6px; max-width: 82%">Done. I’ll remind you 2 hours before.</div>
+<div class="msg" style="animation-delay: 3.9s; font-size: 13px; color: #8A5E33; font-style: italic; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 18px">✓ lead in CRM, front desk notified<span class="caret">_</span></div>
+</div>
+</div>
+</div>
+</div>
+<div aria-hidden="true" style="position: absolute; bottom: 34px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 10px; font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 16px; color: #7A6E64"><span>scroll</span><span style="width: 1px; height: 42px; background: linear-gradient(#8A5E33, transparent); animation: bob 2.4s ease-in-out infinite"></span></div>
+</section>
+
+<div aria-label="Focus areas" style="padding: 34px 0; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent); mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent)">
+<div class="track" style="display: flex; gap: 44px; width: max-content; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 40px; color: #B9A48D; white-space: nowrap"><span style="font-style: italic">AI agents</span><span style="color: #C7AE92">✳</span><span style="font-style: italic">Telegram Mini Apps</span><span style="color: #C7AE92">✳</span><span style="font-style: italic">Yandex Direct</span><span style="color: #C7AE92">✳</span><span style="font-style: italic">End-to-end analytics</span><span style="color: #C7AE92">✳</span><span style="font-style: italic">n8n</span><span style="color: #C7AE92">✳</span><span style="font-style: italic">GigaChat</span><span style="color: #C7AE92">✳</span><span style="font-style: italic">iiko</span><span style="color: #C7AE92">✳</span><span style="font-style: italic">RuStore</span><span style="color: #C7AE92">✳</span><span style="font-style: italic">SEO</span><span style="color: #C7AE92">✳</span><span style="font-style: italic">Geo-marketing</span><span style="color: #C7AE92">✳</span><span style="font-style: italic">AI agents</span><span style="color: #C7AE92">✳</span><span style="font-style: italic">Telegram Mini Apps</span><span style="color: #C7AE92">✳</span><span style="font-style: italic">Yandex Direct</span><span style="color: #C7AE92">✳</span><span style="font-style: italic">End-to-end analytics</span><span style="color: #C7AE92">✳</span><span style="font-style: italic">n8n</span><span style="color: #C7AE92">✳</span><span style="font-style: italic">GigaChat</span><span style="color: #C7AE92">✳</span><span style="font-style: italic">iiko</span><span style="color: #C7AE92">✳</span><span style="font-style: italic">RuStore</span><span style="color: #C7AE92">✳</span><span style="font-style: italic">SEO</span><span style="color: #C7AE92">✳</span><span style="font-style: italic">Geo-marketing</span><span style="color: #C7AE92">✳</span></div>
+</div>
+
+<section data-name="Approach" style="max-width: 1120px; margin: 0 auto; padding: var(--sp) 32px">
+<p style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(38px, 5.4vw, 76px); line-height: 1.08; font-weight: 500; letter-spacing: -0.01em"><span class="wl" style="animation-range: cover 5.0% cover 17.0%;">I’m</span> <span class="wl" style="animation-range: cover 8.1% cover 20.1%;">not</span> <span class="wl" style="animation-range: cover 11.1% cover 23.1%;">a marketing</span> <span class="wl" style="animation-range: cover 14.2% cover 26.2%;">agency.</span> <span class="wl" style="animation-range: cover 17.2% cover 29.2%;">I’m</span> <span class="wl" style="animation-range: cover 20.3% cover 32.3%; font-style: italic;">a business</span> <span class="wl" style="animation-range: cover 23.3% cover 35.3%; font-style: italic;">owner.</span> <span class="wl" style="animation-range: cover 26.4% cover 38.4%;">Every</span> <span class="wl" style="animation-range: cover 29.4% cover 41.4%;">tool</span> <span class="wl" style="animation-range: cover 32.5% cover 44.5%;">we</span> <span class="wl" style="animation-range: cover 35.6% cover 47.6%;">sell</span> <span class="wl" style="animation-range: cover 38.6% cover 50.6%;">first</span> <span class="wl" style="animation-range: cover 41.7% cover 53.7%;">made</span> <span class="wl" style="animation-range: cover 44.7% cover 56.7%;">money</span> <span class="wl" style="animation-range: cover 47.8% cover 59.8%;">in</span> <span class="wl" style="animation-range: cover 50.8% cover 62.8%;">my own</span> <span class="wl" style="animation-range: cover 53.9% cover 65.9%;"></span> <span class="wl" style="animation-range: cover 56.9% cover 68.9%; font-style: italic;">clinic.</span> </p>
+</section>
+
+<section data-name="Pain points" style="max-width: 1240px; margin: 0 auto; padding: 0 32px var(--sp); display: flex; flex-direction: column; gap: 80px">
+<div class="rv" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">
+<h2 style="font-size: clamp(48px, 6vw, 92px); line-height: .95">Where the money <span style="font-style: italic; color: #8A5E33">in</span></h2>
+<p style="margin: 0; color: #7A6E64; font-size: 18px; line-height: 1.6; max-width: 360px">Sound familiar? It’s not “just how it is”. It’s fixable in weeks.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 64px"><div class="rv" style="display: flex; flex-direction: column; gap: 22px">
+<div style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 88px; line-height: .8; color: #D8C3A8; font-weight: 500">01</div>
+<div style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 32px; line-height: 1.12; font-weight: 500; color: #2B2420">“They call after hours - and go to competitors”</div>
+<div style="font-size: 16px; line-height: 1.6; color: #7A6E64"><span style="color: #8A5E33; font-weight: 600">AI front desk</span> answers at night, books the visit and hands the lead over in the morning.</div></div><div class="rv" style="display: flex; flex-direction: column; gap: 22px">
+<div style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 88px; line-height: .8; color: #D8C3A8; font-weight: 500">02</div>
+<div style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 32px; line-height: 1.12; font-weight: 500; color: #2B2420">“Same ad budget, half the leads”</div>
+<div style="font-size: 16px; line-height: 1.6; color: #7A6E64"><span style="color: #8A5E33; font-weight: 600">Ad analytics</span> shows which campaigns burn money.</div></div><div class="rv" style="display: flex; flex-direction: column; gap: 22px">
+<div style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 88px; line-height: .8; color: #D8C3A8; font-weight: 500">03</div>
+<div style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 32px; line-height: 1.12; font-weight: 500; color: #2B2420">“Reports, spreadsheets, forwarding - all day by hand”</div>
+<div style="font-size: 16px; line-height: 1.6; color: #7A6E64"><span style="color: #8A5E33; font-weight: 600">n8n automation</span> connects CRM, messengers and spreadsheets.</div></div></div>
+</section>
+
+<section id="cases" data-name="Products" class="pin" style="view-timeline-name: --cases; height: calc(min(100vh, 900px) * 4.4); position: relative; background: linear-gradient(#F6F1EA, #F1E9DE 20%, #F1E9DE 80%, #F6F1EA)">
+<div style="position: sticky; top: 0; height: min(100vh, 900px); display: flex; flex-direction: column; justify-content: center; gap: 48px; overflow: hidden">
+<div style="max-width: 1240px; width: 100%; margin: 0 auto; padding: 0 32px; box-sizing: border-box; display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap">
+<h2 style="font-size: clamp(48px, 6vw, 92px); line-height: .95">Nine products.<br><span style="font-style: italic; color: #8A5E33">Not a single slide deck.</span></h2>
+<div style="font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 18px; color: #7A6E64">keep scrolling →</div>
+</div>
+<div class="hzw" style="padding: 0 32px">
+<div class="hz" style="display: flex; gap: 48px; width: max-content; height: min(62vh, 600px)">
+<article class="tile" style="flex: 0 0 780px; display: flex; flex-direction: column; gap: 26px">
+<div class="tvis" style="flex: 1; min-height: 300px; border-radius: 36px; overflow: hidden; background: #EDE4D8; display: flex; flex-direction: column; justify-content: center"><div style="background: #E9DFD1; padding: 14px">
+<div style="position: relative; border-radius: 10px; overflow: hidden; box-shadow: 0 30px 60px rgba(90,64,40,0.12)">
+<img src="../assets/direct.webp" alt="End-to-end analytics in the ad account" style="width: 100%; display: block">
+<svg aria-hidden="true" viewBox="0 0 1600 768" style="position: absolute; inset: 0; width: 100%; height: 100%">
+<rect x="214" y="376" width="1016" height="314" fill="#FFFFFF"/><rect x="321" y="380" width="67" height="308" fill="#F6F7F9"/><rect x="555" y="380" width="67" height="308" fill="#F6F7F9"/><rect x="789" y="380" width="67" height="308" fill="#F6F7F9"/><rect x="1023" y="380" width="67" height="308" fill="#F6F7F9"/><line x1="219" x2="1224" y1="382" y2="382" stroke="#ECEDEF"/><line x1="219" x2="1224" y1="457" y2="457" stroke="#ECEDEF"/><line x1="219" x2="1224" y1="535" y2="535" stroke="#ECEDEF"/><line x1="219" x2="1224" y1="611" y2="611" stroke="#ECEDEF"/><line x1="219" x2="1224" y1="688" y2="688" stroke="#ECEDEF"/>
+<path d="{{dirP.yellow}}" fill="none" stroke="#F5C518" stroke-width="2.5"/>
+<path d="{{dirP.red}}" fill="none" stroke="#D9363E" stroke-width="2.5"/>
+<path d="{{dirP.orange}}" fill="none" stroke="#F08A24" stroke-width="2.5"/>
+<path d="{{dirP.blue}}" fill="none" stroke="#2E6FE0" stroke-width="2.5"/>
+<path d="{{dirP.green}}" fill="none" stroke="#23B33A" stroke-width="2.5"/>
+<circle class="dot" cx="1224" cy="{{dirP.gy}}" r="6" fill="#23B33A"/>
+<rect x="1462" y="376" width="96" height="150" fill="#FFFFFF"/><text x="1552" y="397" text-anchor="end" font-family="Inter, Arial, sans-serif" font-size="16" fill="#1F2328">{{dirN.a}}</text><text x="1552" y="436" text-anchor="end" font-family="Inter, Arial, sans-serif" font-size="16" fill="#1F2328">{{dirN.b}}</text><text x="1552" y="474" text-anchor="end" font-family="Inter, Arial, sans-serif" font-size="16" fill="#1F2328">{{dirN.c}}</text><text x="1552" y="513" text-anchor="end" font-family="Inter, Arial, sans-serif" font-size="16" fill="#1F2328">{{dirN.d}}</text>
+<rect x="0" y="178" width="176" height="46" rx="10" fill="#E3E8F2"/><rect x="0" y="224" width="178" height="40" fill="#EEF1F7"/>
+<text x="21" y="207" font-family="Inter, Arial, sans-serif" font-size="17" fill="#1F2328">Обзор</text><text x="73" y="199" font-family="Inter, Arial, sans-serif" font-size="10" fill="#E03131">β</text>
+<text x="21" y="249" font-family="Inter, Arial, sans-serif" font-size="17" fill="#5F6673">Кампании</text>
+<g class="cur"><path d="M0 0 L0 30 L8 23 L14 36 L20 33 L14 21 L24 21 Z" fill="#111" stroke="#FFF" stroke-width="2" stroke-linejoin="round"/></g>
+</svg>
+</div>
+</div></div>
+<div style="display: flex; flex-direction: column; gap: 10px; padding: 0 8px">
+<div class="mono" style="display: flex; justify-content: space-between; gap: 12px; font-size: 11px; letter-spacing: .12em; color: #8A5E33"><span>YANDEX DIRECT · METRICA · END-TO-END ANALYTICS</span><span style="color: #7A6E64">01 - 09</span></div>
+<h3 style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 36px; line-height: 1.05; font-weight: 500">Ad management & analytics</h3>
+<p style="margin: 0; color: #7A6E64; font-size: 16px; line-height: 1.6; max-width: 460px">We see which channel brings customers and what each one costs - and move budget to where leads are cheaper.</p>
+</div>
+</article>
+<article class="tile" style="flex: 0 0 540px; display: flex; flex-direction: column; gap: 26px">
+<div class="tvis" style="flex: 1; min-height: 300px; border-radius: 36px; overflow: hidden; background: #EDE4D8; display: flex; flex-direction: column; justify-content: center"><div class="mono" style="height: 220px; background: #EFE7DC; padding: 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px; font-size: 13px; justify-content: center">
+<div class="msg" style="animation-delay: .2s; color: #2B2420">› 02:14  incoming: “need a consultation on implants”</div>
+<div class="msg" style="animation-delay: 1s; color: #7A6E64">› reply drafted · service matched</div>
+<div class="msg" style="animation-delay: 1.8s; color: #7A6E64">› collected: name, phone, preferred time</div>
+<div class="msg" style="animation-delay: 2.6s; color: #8A5E33">✓ lead handed to the front desk<span class="caret">_</span></div>
+</div></div>
+<div style="display: flex; flex-direction: column; gap: 10px; padding: 0 8px">
+<div class="mono" style="display: flex; justify-content: space-between; gap: 12px; font-size: 11px; letter-spacing: .12em; color: #8A5E33"><span>AI · HEALTHCARE · BETA</span><span style="color: #7A6E64">02 - 09</span></div>
+<h3 style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 36px; line-height: 1.05; font-weight: 500">“Snezhana” - AI front desk for clinics</h3>
+<p style="margin: 0; color: #7A6E64; font-size: 16px; line-height: 1.6; max-width: 460px">At night, on weekends and at peak hours - not a single lead lost.</p>
+</div>
+</article>
+<article class="tile" style="flex: 0 0 540px; display: flex; flex-direction: column; gap: 26px">
+<div class="tvis" style="flex: 1; min-height: 300px; border-radius: 36px; overflow: hidden; background: #EDE4D8; display: flex; flex-direction: column; justify-content: center"><div style="height: 300px; background: #E9DFD1; display: flex; align-items: flex-start; justify-content: center; gap: 16px; padding-top: 26px; overflow: hidden">
+<img loading="lazy" decoding="async" class="float" src="../assets/vera-home.jpg" alt="Tvoya Vera - home screen" style="width: 140px; border-radius: 18px; border: 3px solid #FFFFFF; margin-top: 28px">
+<img loading="lazy" decoding="async" class="float" src="../assets/vera-icon.jpg" alt="Tvoya Vera - recognize an icon from a photo" style="width: 150px; border-radius: 18px; border: 3px solid #FFFFFF; animation-delay: -1.6s">
+<img loading="lazy" decoding="async" class="float" src="../assets/vera-bible.jpg" alt="Tvoya Vera - Bible with commentary" style="width: 140px; border-radius: 18px; border: 3px solid #FFFFFF; margin-top: 28px; animation-delay: -3.2s">
+</div></div>
+<div style="display: flex; flex-direction: column; gap: 10px; padding: 0 8px">
+<div class="mono" style="display: flex; justify-content: space-between; gap: 12px; font-size: 11px; letter-spacing: .12em; color: #8A5E33"><span>AI · WEB · PWA</span><span style="color: #7A6E64">03 - 09</span></div>
+<h3 style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 36px; line-height: 1.05; font-weight: 500">“Tvoya Vera” - Orthodox Christian app</h3>
+<p style="margin: 0; color: #7A6E64; font-size: 16px; line-height: 1.6; max-width: 460px">Bible with commentary, prayer book, calendar, icon recognition from a photo and an AI assistant grounded in trusted sources.</p>
+</div>
+</article>
+<article class="tile" style="flex: 0 0 540px; display: flex; flex-direction: column; gap: 26px">
+<div class="tvis" style="flex: 1; min-height: 300px; border-radius: 36px; overflow: hidden; background: #EDE4D8; display: flex; flex-direction: column; justify-content: center"><div style="height: 260px; background: #F3F0EA; display: flex; justify-content: center; gap: 10px; padding-top: 20px; overflow: hidden">
+<img class="float" src="../assets/cafe-home.jpg" alt="Café app home screen" style="width: 100px; height: 216px; object-fit: cover; object-position: top; border-radius: 14px; border: 3px solid #FFFFFF; margin-top: 24px">
+<img class="float" src="../assets/cafe-menu.jpg" alt="Café app menu" style="width: 110px; height: 238px; object-fit: cover; object-position: top; border-radius: 14px; border: 3px solid #FFFFFF; animation-delay: -1.6s">
+<img class="float" src="../assets/cafe-product.jpg" alt="Dish card" style="width: 100px; height: 216px; object-fit: cover; object-position: top; border-radius: 14px; border: 3px solid #FFFFFF; margin-top: 24px; animation-delay: -3.2s">
+</div></div>
+<div style="display: flex; flex-direction: column; gap: 10px; padding: 0 8px">
+<div class="mono" style="display: flex; justify-content: space-between; gap: 12px; font-size: 11px; letter-spacing: .12em; color: #8A5E33"><span>MOBILE · HORECA · iiko</span><span style="color: #7A6E64">04 - 09</span></div>
+<h3 style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 36px; line-height: 1.05; font-weight: 500">App for a café chain</h3>
+<p style="margin: 0; color: #7A6E64; font-size: 16px; line-height: 1.6; max-width: 460px">Menu, takeaway orders, loyalty points and payment. Orders go straight into the iiko POS.</p>
+</div>
+</article>
+<article class="tile" style="flex: 0 0 540px; display: flex; flex-direction: column; gap: 26px">
+<div class="tvis" style="flex: 1; min-height: 300px; border-radius: 36px; overflow: hidden; background: #EDE4D8; display: flex; flex-direction: column; justify-content: center"><div class="mono" style="height: 260px; background: #EFE7DC; padding: 18px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center">
+<div style="background: #FBF8F3; border: 1px solid #E9DFD1; border-radius: 14px 14px 14px 4px; padding: 14px; display: flex; flex-direction: column; gap: 7px; font-size: 12px">
+<div class="msg" style="animation-delay: .2s; color: #8A5E33">Yesterday’s report · 08:00</div>
+<div class="msg" style="animation-delay: .8s; color: #2B2420">Spend: $32</div>
+<div class="msg" style="animation-delay: 1.3s; color: #2B2420">Leads: 4 · $8 each</div>
+<div class="msg" style="animation-delay: 1.9s; color: #B0553A">! “Implants”: cost per lead 38% over plan</div>
+<div class="msg" style="animation-delay: 2.6s; display: flex; gap: 6px; padding-top: 4px"><span style="border: 1px solid #8A5E33; color: #8A5E33; padding: 5px 8px; border-radius: 6px">Lower bids</span><span style="border: 1px solid #CDBBA6; color: #7A6E64; padding: 5px 8px; border-radius: 6px">Details</span></div>
+</div>
+</div></div>
+<div style="display: flex; flex-direction: column; gap: 10px; padding: 0 8px">
+<div class="mono" style="display: flex; justify-content: space-between; gap: 12px; font-size: 11px; letter-spacing: .12em; color: #8A5E33"><span>ANALYTICS · TELEGRAM</span><span style="color: #7A6E64">05 - 09</span></div>
+<h3 style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 36px; line-height: 1.05; font-weight: 500">Ad analytics bot</h3>
+<p style="margin: 0; color: #7A6E64; font-size: 16px; line-height: 1.6; max-width: 460px">Sends a report every morning and points out where ads waste budget. Figures are demo.</p>
+</div>
+</article>
+<article class="tile" style="flex: 0 0 540px; display: flex; flex-direction: column; gap: 26px">
+<div class="tvis" style="flex: 1; min-height: 300px; border-radius: 36px; overflow: hidden; background: #EDE4D8; display: flex; flex-direction: column; justify-content: center"><div aria-hidden="true" class="mono" style="height: 220px; background: #EFE7DC; padding: 24px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; gap: 12px; font-size: 12px; color: #7A6E64">
+<div style="display: flex; align-items: center; gap: 10px"><span style="width: 56px">Self-empl.</span><div class="grow" style="height: 8px; width: 40%; background: #8A5E33; border-radius: 4px"></div></div>
+<div style="display: flex; align-items: center; gap: 10px"><span style="width: 56px">Simpl. 6%</span><div class="grow" style="height: 8px; width: 58%; background: #D8C3A8; border-radius: 4px; animation-delay: .3s"></div></div>
+<div style="display: flex; align-items: center; gap: 10px"><span style="width: 56px">Patent</span><div class="grow" style="height: 8px; width: 50%; background: #D8C3A8; border-radius: 4px; animation-delay: .6s"></div></div>
+<div style="display: flex; align-items: center; gap: 10px"><span style="width: 56px">General</span><div class="grow" style="height: 8px; width: 82%; background: #D8C3A8; border-radius: 4px; animation-delay: .9s"></div></div>
+</div></div>
+<div style="display: flex; flex-direction: column; gap: 10px; padding: 0 8px">
+<div class="mono" style="display: flex; justify-content: space-between; gap: 12px; font-size: 11px; letter-spacing: .12em; color: #8A5E33"><span>FINTECH · APP</span><span style="color: #7A6E64">06 - 09</span></div>
+<h3 style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 36px; line-height: 1.05; font-weight: 500">“Skolko Ostanetsya”</h3>
+<p style="margin: 0; color: #7A6E64; font-size: 16px; line-height: 1.6; max-width: 460px">Tax calculator for Russian sole traders: every tax regime compared in a minute.</p>
+</div>
+</article>
+<article class="tile" style="flex: 0 0 540px; display: flex; flex-direction: column; gap: 26px">
+<div class="tvis" style="flex: 1; min-height: 300px; border-radius: 36px; overflow: hidden; background: #EDE4D8; display: flex; flex-direction: column; justify-content: center"><div aria-hidden="true" style="height: 340px; display: flex; align-items: flex-start; justify-content: center; gap: 18px; padding-top: 18px; overflow: hidden"><div class="float" style="width: 196px; height: 300px; border-radius: 28px; background: #FFFFFF; box-shadow: 0 30px 60px -20px rgba(90,64,40,0.35); overflow: hidden; display: flex; flex-direction: column; font-family: Inter, sans-serif; color: #1F2328">
+<div style="display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; border-bottom: 1px solid #EEF0F2; font-size: 9px"><span style="color: #2AABEE">Close</span><span style="text-align: center"><b style="display: block; font-size: 10px">BookMe</b><span style="color: #8A939C; font-size: 7px">mini app</span></span><span style="color: #2AABEE">•••</span></div>
+<div style="padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; flex: 1">
+<div style="display: flex; align-items: center; gap: 8px"><div style="width: 28px; height: 28px; border-radius: 50%; background: linear-gradient(135deg,#F3C9B6,#D99A8A); display: flex; align-items: center; justify-content: center; font-size: 10px; color: #FFFFFF; font-weight: 700">A</div><div><div style="font-size: 10px; font-weight: 600">Anna · nails</div><div style="font-size: 8px; color: #8A939C">★ 4.9 · 128 bookings</div></div></div>
+<div style="background: #EAF6FD; border-radius: 10px; padding: 7px 9px; font-size: 9px; display: flex; justify-content: space-between"><span>Manicure + gel</span><b>2 500 ₽</b></div>
+<div style="display: flex; gap: 4px"><div style="flex: 1; text-align: center; padding: 5px 0; border-radius: 8px; background: #F1F3F5; color: #1F2328"><div style="font-size: 7px; opacity: .7">Mo</div><div style="font-size: 10px; font-weight: 600">16</div></div><div style="flex: 1; text-align: center; padding: 5px 0; border-radius: 8px; background: #F1F3F5; color: #1F2328"><div style="font-size: 7px; opacity: .7">Tu</div><div style="font-size: 10px; font-weight: 600">17</div></div><div style="flex: 1; text-align: center; padding: 5px 0; border-radius: 8px; background: #2AABEE; color: #FFFFFF"><div style="font-size: 7px; opacity: .7">We</div><div style="font-size: 10px; font-weight: 600">18</div></div><div style="flex: 1; text-align: center; padding: 5px 0; border-radius: 8px; background: #F1F3F5; color: #1F2328"><div style="font-size: 7px; opacity: .7">Th</div><div style="font-size: 10px; font-weight: 600">19</div></div><div style="flex: 1; text-align: center; padding: 5px 0; border-radius: 8px; background: #F1F3F5; color: #1F2328"><div style="font-size: 7px; opacity: .7">Fr</div><div style="font-size: 10px; font-weight: 600">20</div></div></div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px"><div class="slot" style="text-align: center; padding: 6px 0; border-radius: 8px; background: #F1F3F5; color: #1F2328; font-size: 9px; animation-delay: 0s">10:00</div><div style="text-align: center; padding: 6px 0; border-radius: 8px; background: #F1F3F5; color: #B4BAC1; font-size: 9px; text-decoration: line-through">11:30</div><div class="slot" style="text-align: center; padding: 6px 0; border-radius: 8px; background: #F1F3F5; color: #1F2328; font-size: 9px; animation-delay: 2s">13:00</div><div class="slot" style="text-align: center; padding: 6px 0; border-radius: 8px; background: #F1F3F5; color: #1F2328; font-size: 9px; animation-delay: 4s">15:30</div><div class="slot" style="text-align: center; padding: 6px 0; border-radius: 8px; background: #F1F3F5; color: #1F2328; font-size: 9px; animation-delay: 6s">17:00</div><div style="text-align: center; padding: 6px 0; border-radius: 8px; background: #F1F3F5; color: #B4BAC1; font-size: 9px; text-decoration: line-through">18:30</div></div>
+<div style="margin-top: auto; background: #2AABEE; color: #FFFFFF; text-align: center; border-radius: 10px; padding: 9px 0; font-size: 10px; font-weight: 600">Book</div>
+</div></div><div class="float" style="width: 176px; height: 260px; border-radius: 26px; background: #DCE8F0; box-shadow: 0 30px 60px -20px rgba(90,64,40,0.3); overflow: hidden; display: flex; flex-direction: column; font-family: Inter, sans-serif; color: #1F2328; margin-top: 40px; animation-delay: -2.5s">
+<div style="background: #FFFFFF; padding: 10px 12px; font-size: 10px; font-weight: 600; display: flex; align-items: center; gap: 6px"><div style="width: 18px; height: 18px; border-radius: 50%; background: #2AABEE"></div>BookMe · bot</div>
+<div style="padding: 10px; display: flex; flex-direction: column; gap: 7px; font-size: 9px; line-height: 1.4">
+<div class="msg" style="animation-delay: .4s; background: #FFFFFF; border-radius: 10px 10px 10px 3px; padding: 7px 9px">You’re booked ✓<br><b>Wed, Dec 16, 3:30 pm</b><br>Manicure + gel</div>
+<div class="msg" style="animation-delay: 1.6s; background: #FFFFFF; border-radius: 10px 10px 10px 3px; padding: 7px 9px">I’ll remind you 24 h and 2 h before</div>
+<div class="msg" style="animation-delay: 2.8s; display: flex; gap: 5px"><span style="flex: 1; text-align: center; background: #FFFFFF; color: #2AABEE; border-radius: 8px; padding: 6px 0">Reschedule</span><span style="flex: 1; text-align: center; background: #FFFFFF; color: #2AABEE; border-radius: 8px; padding: 6px 0">Cancel</span></div>
+</div></div></div></div>
+<div style="display: flex; flex-direction: column; gap: 10px; padding: 0 8px">
+<div class="mono" style="display: flex; justify-content: space-between; gap: 12px; font-size: 11px; letter-spacing: .12em; color: #8A5E33"><span>TELEGRAM MINI APP</span><span style="color: #7A6E64">07 - 09</span></div>
+<h3 style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 36px; line-height: 1.05; font-weight: 500">“BookMe” - online booking for specialists</h3>
+<p style="margin: 0; color: #7A6E64; font-size: 16px; line-height: 1.6; max-width: 460px">Booking right inside Telegram: service, day, free slot and bot reminders. Nothing to install.</p>
+</div>
+</article>
+<article class="tile" style="flex: 0 0 540px; display: flex; flex-direction: column; gap: 26px">
+<div class="tvis" style="flex: 1; min-height: 300px; border-radius: 36px; overflow: hidden; background: #EDE4D8; display: flex; flex-direction: column; justify-content: center"><div aria-hidden="true" style="height: 220px; background: #EFE7DC; padding: 24px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; gap: 14px">
+<div class="mono" style="font-size: 11px; color: #7A6E64">utm_term = “toothache”</div>
+<div class="swapA" style="font-family: Manrope, sans-serif; font-weight: 700; font-size: 20px; color: #2B2420">Toothache? We’ll see you today</div>
+<div class="mono" style="font-size: 11px; color: #7A6E64">utm_term = “root canal”</div>
+<div class="swapB" style="font-family: Manrope, sans-serif; font-weight: 700; font-size: 20px; color: #8A5E33">Root canals under a microscope</div>
+</div></div>
+<div style="display: flex; flex-direction: column; gap: 10px; padding: 0 8px">
+<div class="mono" style="display: flex; justify-content: space-between; gap: 12px; font-size: 11px; letter-spacing: .12em; color: #8A5E33"><span>LANDING · ADS</span><span style="color: #7A6E64">08 - 09</span></div>
+<h3 style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 36px; line-height: 1.05; font-weight: 500">Smart landing pages for ads</h3>
+<p style="margin: 0; color: #7A6E64; font-size: 16px; line-height: 1.6; max-width: 460px">The headline adapts to the search query - people see exactly what they looked for.</p>
+</div>
+</article>
+<article class="tile" style="flex: 0 0 540px; display: flex; flex-direction: column; gap: 26px">
+<div class="tvis" style="flex: 1; min-height: 300px; border-radius: 36px; overflow: hidden; background: #EDE4D8; display: flex; flex-direction: column; justify-content: center"><div aria-hidden="true" style="height: 260px; background: #EFE7DC; display: flex; align-items: center; justify-content: center">
+<div style="position: relative; width: 300px; height: 230px">
+<svg viewBox="0 0 300 230" style="position: absolute; inset: 0; width: 300px; height: 230px"><circle cx="150" cy="120" r="80" fill="none" stroke="#CDBBA6" stroke-width="2" stroke-dasharray="3 5"/></svg>
+<div class="drop" style="animation-delay: 0s"></div><div class="drop" style="animation-delay: -1.2s"></div><div class="drop" style="animation-delay: -2.4s"></div><div class="drop" style="animation-delay: -3.6s"></div><div class="drop" style="animation-delay: -4.8s"></div>
+<div style="position: absolute; left: 141px; top: 31px; width: 18px; height: 18px; border-radius: 50%; background: #F6F1EA; border: 2px solid #8A5E33"></div><div class="mono" style="position: absolute; left: 150px; top: 40px; transform: translate(calc(-50% + 0px), calc(-50% + -30px)); font-size: 11px; color: #2B2420; white-space: nowrap">Requester</div><div style="position: absolute; left: 217px; top: 86px; width: 18px; height: 18px; border-radius: 50%; background: #F6F1EA; border: 2px solid #8A5E33"></div><div class="mono" style="position: absolute; left: 226px; top: 95px; transform: translate(calc(-50% + 20px), calc(-50% + -22px)); font-size: 11px; color: #2B2420; white-space: nowrap">Donor’s owner</div><div style="position: absolute; left: 188px; top: 176px; width: 18px; height: 18px; border-radius: 50%; background: #F6F1EA; border: 2px solid #8A5E33"></div><div class="mono" style="position: absolute; left: 197px; top: 185px; transform: translate(calc(-50% + 34px), calc(-50% + 22px)); font-size: 11px; color: #2B2420; white-space: nowrap">Donor animal</div><div style="position: absolute; left: 94px; top: 176px; width: 18px; height: 18px; border-radius: 50%; background: #F6F1EA; border: 2px solid #E0525F"></div><div class="mono" style="position: absolute; left: 103px; top: 185px; transform: translate(calc(-50% + -30px), calc(-50% + 22px)); font-size: 11px; color: #2B2420; white-space: nowrap">Blood</div><div style="position: absolute; left: 65px; top: 86px; width: 18px; height: 18px; border-radius: 50%; background: #F6F1EA; border: 2px solid #8A5E33"></div><div class="mono" style="position: absolute; left: 74px; top: 95px; transform: translate(calc(-50% + -46px), calc(-50% + -6px)); font-size: 11px; color: #2B2420; white-space: nowrap">Blood bank</div>
+</div>
+</div></div>
+<div style="display: flex; flex-direction: column; gap: 10px; padding: 0 8px">
+<div class="mono" style="display: flex; justify-content: space-between; gap: 12px; font-size: 11px; letter-spacing: .12em; color: #8A5E33"><span>SOCIAL TECH · CONCEPT</span><span style="color: #7A6E64">09 - 09</span></div>
+<h3 style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 36px; line-height: 1.05; font-weight: 500">ZoVox</h3>
+<p style="margin: 0; color: #7A6E64; font-size: 16px; line-height: 1.6; max-width: 460px">Blood for animals, full circle: the requester finds a donor animal’s owner, the blood goes through a bank and reaches the pet that needs it.</p>
+</div>
+</article>
+
+</div>
+</div>
+</div>
+</section>
+
+<section id="results" data-name="Results" style="max-width: 1240px; margin: 0 auto; padding: var(--sp) 32px 0; display: flex; flex-direction: column; gap: 56px">
+<h2 class="rv" style="font-size: clamp(48px, 6vw, 92px); line-height: .95">What <span style="font-style: italic; color: #8A5E33">changed</span><br>for our clients</h2>
+<div class="res" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px"><div class="rv" style="display: flex; flex-direction: column; gap: 16px; padding: clamp(28px, 6vw, 48px); border-radius: 36px; background: #F1E9DE">
+<div class="mono" style="font-size: 11px; letter-spacing: .14em; color: #8A5E33">Missed inquiries</div>
+<div style="display: flex; align-items: baseline; gap: 22px; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500"><span style="font-size: clamp(40px, 9vw, 64px); color: #B9A48D; text-decoration: line-through; text-decoration-thickness: 1px; white-space: nowrap">21</span><span style="font-size: 30px; color: #8A5E33">→</span><span style="font-size: clamp(72px, 20vw, 112px); line-height: .9; color: #2B2420; white-space: nowrap">3</span></div>
+<div style="font-size: 16px; color: #7A6E64">per week, after launching the AI front desk</div></div><div class="rv" style="display: flex; flex-direction: column; gap: 16px; padding: clamp(28px, 6vw, 48px); border-radius: 36px; background: #F1E9DE">
+<div class="mono" style="font-size: 11px; letter-spacing: .14em; color: #8A5E33">Front-desk time on routine</div>
+<div style="display: flex; align-items: baseline; gap: 22px; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500"><span style="font-size: clamp(40px, 9vw, 64px); color: #B9A48D; text-decoration: line-through; text-decoration-thickness: 1px; white-space: nowrap">8 h</span><span style="font-size: 30px; color: #8A5E33">→</span><span style="font-size: clamp(72px, 20vw, 112px); line-height: .9; color: #2B2420; white-space: nowrap">5 h</span></div>
+<div style="font-size: 16px; line-height: 1.6; color: #7A6E64">per day, thanks to automation and AI tools</div></div></div>
+</section>
+
+<section id="calc" data-name="Calculator" style="position: relative; overflow: hidden">
+<div class="blob" aria-hidden="true" style="width: 700px; height: 700px; right: -200px; top: 0; background: #EADBC7; animation-delay: -5s"></div>
+<div style="position: relative; max-width: 1240px; margin: 0 auto; padding: var(--sp) 32px; display: flex; flex-wrap: wrap; gap: 96px; align-items: center">
+<div class="rv" style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 40px">
+<h2 style="font-size: clamp(48px, 6vw, 92px); line-height: .95">How much slips <span style="font-style: italic; color: #8A5E33">past the till?</span></h2>
+<label style="display: flex; flex-direction: column; gap: 10px"><span style="display: flex; justify-content: space-between; font-size: 16px; color: #7A6E64">Inquiries per month <b style="color: #2B2420; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 24px">{{leads}}</b></span><input type="range" min="20" max="2000" step="10" value="{{leads}}" onInput="{{setLeads}}"></label>
+<label style="display: flex; flex-direction: column; gap: 10px"><span style="display: flex; justify-content: space-between; font-size: 16px; color: #7A6E64">Left unanswered or unbooked <b style="color: #2B2420; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 24px">{{missed}}%</b></span><input type="range" min="1" max="60" step="1" value="{{missed}}" onInput="{{setMissed}}"></label>
+<label style="display: flex; flex-direction: column; gap: 10px"><span style="display: flex; justify-content: space-between; font-size: 16px; color: #7A6E64">Average ticket, $ <b style="color: #2B2420; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 24px">{{checkFmt}}</b></span><input type="range" min="10" max="1000" step="5" value="{{check}}" onInput="{{setCheck}}"></label>
+</div>
+<div class="rv" style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 18px">
+<div class="mono" style="font-size: 11px; letter-spacing: .16em; color: #8A5E33">Potential revenue you lose</div>
+<div style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(48px, 6.4vw, 112px); font-weight: 500; line-height: .9; letter-spacing: -0.02em; white-space: nowrap">up to ${{lossFmt}}</div>
+<div style="font-size: 18px; color: #7A6E64; line-height: 1.6">per month · <span style="color: #2B2420">${{yearFmt}}</span> per year<br>{{lostLeads}} inquiries never become bookings</div>
+<a href="#contacts" class="pebble" style="align-self: flex-start; margin-top: 18px; padding: 20px 34px; font-size: 16px">Win this money back</a>
+</div>
+</div>
+</section>
+
+<section id="audit" data-name="Audit" style="padding: 0 32px var(--sp)">
+<div class="rv" style="position: relative; overflow: hidden; max-width: 1240px; margin: 0 auto; border-radius: 48px; background: #EDE4D8; padding: 88px clamp(28px, 6vw, 96px); display: flex; flex-wrap: wrap; gap: 72px">
+<div class="blob" aria-hidden="true" style="width: 520px; height: 520px; right: -160px; top: -160px; background: #E4CBB0"></div>
+<div style="position: relative; flex: 1 1 380px; display: flex; flex-direction: column; gap: 24px">
+<div class="mono" style="font-size: 11px; letter-spacing: .18em; color: #8A5E33">Free · 30 minutes</div>
+<h2 style="font-size: clamp(44px, 5vw, 80px); line-height: .95">An audit of your <span style="font-style: italic; color: #8A5E33">business</span></h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.65; color: #7A6E64; max-width: 440px">We’ll show where leads and money leak and what to automate first. No strings attached.</p>
+</div>
+<div style="position: relative; flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<sc-if value="{{qS0}}" hint-placeholder-val="{{true}}">
+<div style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 32px">Your industry?</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px"><sc-for list="{{qSpheres}}" as="o" hint-placeholder-count="4"><button type="button" onClick="{{o.pick}}" class="pebble" style="padding: 20px; font-size: 16px; border: 0; cursor: pointer; font-family: Inter, sans-serif">{{o.label}}</button></sc-for></div>
+</sc-if>
+<sc-if value="{{qS1}}" hint-placeholder-val="{{false}}">
+<div style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 32px">What hurts the most?</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px"><sc-for list="{{qTasks}}" as="o" hint-placeholder-count="4"><button type="button" onClick="{{o.pick}}" class="pebble" style="padding: 20px; font-size: 16px; border: 0; cursor: pointer; font-family: Inter, sans-serif">{{o.label}}</button></sc-for></div>
+<button type="button" onClick="{{qBack}}" class="uline" style="align-self: flex-start; background-color: transparent; border: 0; cursor: pointer; font-size: 15px; font-family: Inter, sans-serif; min-height: 44px">← back</button>
+</sc-if>
+<sc-if value="{{qS2}}" hint-placeholder-val="{{false}}">
+<div style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 32px">Where should we reply?</div>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: #7A6E64">Name<input type="text" value="{{qName}}" onInput="{{setQName}}" placeholder="Your name" style="padding: 18px 22px; border: 0; border-radius: 20px; background: #FBF8F3; font: 16px Inter, sans-serif; color: #2B2420"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: #7A6E64">Phone or Telegram<input type="text" value="{{qPhone}}" onInput="{{setQPhone}}" placeholder="+1 … or @username" style="padding: 18px 22px; border: 0; border-radius: 20px; background: #FBF8F3; font: 16px Inter, sans-serif; color: #2B2420"></label>
+<label style="display: flex; gap: 12px; align-items: flex-start; font-size: 13px; line-height: 1.5; color: #7A6E64"><input type="checkbox" checked="{{qOk}}" onChange="{{toggleQOk}}" style="width: 20px; height: 20px; accent-color: #8A5E33; margin-top: 1px; flex: none">I agree to the processing of my personal data under the <a href="../privacy.html" style="color: #8A5E33">privacy policy</a></label>
+<div style="display: flex; align-items: center; gap: 24px; flex-wrap: wrap"><button type="button" onClick="{{qSend}}" class="pebble" style="padding: 20px 34px; font-size: 16px; border: 0; cursor: pointer; font-family: Inter, sans-serif; opacity: {{qSendOp}}">Send via Telegram</button><button type="button" onClick="{{qBack}}" class="uline" style="background-color: transparent; border: 0; cursor: pointer; font-size: 15px; font-family: Inter, sans-serif; min-height: 44px">← back</button></div>
+<div style="font-size: 13px; color: #B0553A; min-height: 18px">{{qErr}}</div>
+</sc-if>
+<sc-if value="{{qS3}}" hint-placeholder-val="{{false}}">
+<div style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 44px; line-height: 1.05">Thank you, <span style="font-style: italic; color: #8A5E33">{{qName}}</span>!</div>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #7A6E64">Your request ({{qSummary}}) has been copied - paste it into the Telegram chat that just opened and send it. We reply within one business day.</p>
+<a href="https://t.me/Valerii_temnov" class="uline" style="align-self: flex-start; font-size: 16px">Open Telegram again →</a>
+</sc-if>
+</div>
+</div>
+</section>
+
+<section id="founder" data-name="Team" style="background: #EDE4D8">
+<div style="max-width: 1240px; margin: 0 auto; padding: var(--sp) 32px; display: flex; flex-direction: column; gap: 140px">
+<div style="display: flex; flex-wrap: wrap; gap: 96px; align-items: center">
+<div class="ph" style="position: relative; flex: 1 1 340px; max-width: 460px; aspect-ratio: 1 / 1; margin: 0 auto">
+<img src="../assets/portrait.jpg" alt="Valerii Temnov" style="width: 100%; height: 100%; object-fit: cover; display: block">
+</div>
+<div class="rv" style="flex: 999 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 32px">
+<div class="mono" style="font-size: 11px; letter-spacing: .18em; color: #8A5E33">Founder</div>
+<blockquote style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(38px, 4.4vw, 64px); line-height: 1.05; font-weight: 500">“Everything I offer you, I first <span style="font-style: italic; color: #8A5E33">tested with my own money.</span>»</blockquote>
+<div style="font-size: 16px; color: #7A6E64">Valerii Temnov · CEO of ORTHO FRIENDS CLINIC · founder of TEMNOV[analytics]</div>
+<div class="path" style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 24px 16px; font-size: 13px; color: #7A6E64">
+<div><div style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 30px; color: #2B2420">2011</div>sales</div><div><div style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 30px; color: #2B2420">2015</div>NLP</div><div><div style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 30px; color: #2B2420">2020</div>medical marketing</div><div><div style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 30px; color: #2B2420">2022</div>own clinic</div><div><div style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 30px; color: #2B2420">2024</div>digital team</div><div><div style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 30px; font-style: italic; color: #8A5E33">2026</div>AI products</div>
+</div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 64px">
+<div class="rv" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px"><h2 style="font-size: clamp(44px, 5vw, 80px); line-height: .95">Team <span style="font-style: italic; color: #8A5E33">in-house</span></h2><div style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 24px; color: #7A6E64">average experience - <span style="color: #2B2420">7.5 years</span></div></div>
+<div class="team" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px"><div class="rv" style="display: flex; flex-direction: column; gap: 6px"><div class="tnum" style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 72px; line-height: .9; font-weight: 500; color: #2B2420">9<span style="font-size: 22px; font-style: italic; color: #8A5E33"> yrs</span></div><div style="font-size: 15px; color: #7A6E64">Marketer</div></div><div class="rv" style="display: flex; flex-direction: column; gap: 6px"><div class="tnum" style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 72px; line-height: .9; font-weight: 500; color: #2B2420">8<span style="font-size: 22px; font-style: italic; color: #8A5E33"> yrs</span></div><div style="font-size: 15px; color: #7A6E64">PPC specialist</div></div><div class="rv" style="display: flex; flex-direction: column; gap: 6px"><div class="tnum" style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 72px; line-height: .9; font-weight: 500; color: #2B2420">8<span style="font-size: 22px; font-style: italic; color: #8A5E33"> yrs</span></div><div style="font-size: 15px; color: #7A6E64">Designer</div></div><div class="rv" style="display: flex; flex-direction: column; gap: 6px"><div class="tnum" style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 72px; line-height: .9; font-weight: 500; color: #2B2420">7<span style="font-size: 22px; font-style: italic; color: #8A5E33"> yrs</span></div><div style="font-size: 15px; color: #7A6E64">SEO specialist</div></div><div class="rv" style="display: flex; flex-direction: column; gap: 6px"><div class="tnum" style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 72px; line-height: .9; font-weight: 500; color: #2B2420">7<span style="font-size: 22px; font-style: italic; color: #8A5E33"> yrs</span></div><div style="font-size: 15px; color: #7A6E64">Developer</div></div><div class="rv" style="display: flex; flex-direction: column; gap: 6px"><div class="tnum" style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 72px; line-height: .9; font-weight: 500; color: #2B2420">6<span style="font-size: 22px; font-style: italic; color: #8A5E33"> yrs</span></div><div style="font-size: 15px; color: #7A6E64">Geo-marketer</div></div></div>
+</div>
+</div>
+</section>
+
+<section id="services" data-name="Services">
+<div style="max-width: 1240px; margin: 0 auto; padding: var(--sp) 32px; display: flex; flex-direction: column; gap: 64px">
+<h2 class="rv" style="font-size: clamp(48px, 6vw, 92px); line-height: .95">Transparent pricing.<br><span style="font-style: italic; color: #8A5E33">Below market.</span></h2>
+<div class="rv" style="overflow-x: auto; margin: 0 -24px"><div class="svcw" style="min-width: 820px"><a href="#contacts" class="svc" style="display: grid; grid-template-columns: 56px minmax(0, 1.3fr) minmax(0, 1.3fr) minmax(0, .8fr) minmax(0, .9fr); gap: 20px; align-items: baseline; padding: 30px 24px; border-radius: 28px; text-decoration: none; color: #2B2420">
+<span class="mono" style="font-size: 12px; color: #8A5E33">01</span><span style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 34px; line-height: 1.05; font-weight: 500">AI front desk</span><span style="color: #7A6E64; font-size: 16px">Answers, bookings, reminders 24/7</span><span class="mono" style="color: #7A6E64; font-size: 12px">from 2 weeks</span><span style="font-size: 18px; font-weight: 600; text-align: right">from $950 <span class="arr" aria-hidden="true">→</span></span></a><a href="#contacts" class="svc" style="display: grid; grid-template-columns: 56px minmax(0, 1.3fr) minmax(0, 1.3fr) minmax(0, .8fr) minmax(0, .9fr); gap: 20px; align-items: baseline; padding: 30px 24px; border-radius: 28px; text-decoration: none; color: #2B2420">
+<span class="mono" style="font-size: 12px; color: #8A5E33">02</span><span style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 34px; line-height: 1.05; font-weight: 500">Telegram bot / Mini App</span><span style="color: #7A6E64; font-size: 16px">Bookings, orders, menus, loyalty</span><span class="mono" style="color: #7A6E64; font-size: 12px">2-4 weeks</span><span style="font-size: 18px; font-weight: 600; text-align: right">from $950 <span class="arr" aria-hidden="true">→</span></span></a><a href="#contacts" class="svc" style="display: grid; grid-template-columns: 56px minmax(0, 1.3fr) minmax(0, 1.3fr) minmax(0, .8fr) minmax(0, .9fr); gap: 20px; align-items: baseline; padding: 30px 24px; border-radius: 28px; text-decoration: none; color: #2B2420">
+<span class="mono" style="font-size: 12px; color: #8A5E33">03</span><span style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 34px; line-height: 1.05; font-weight: 500">n8n automation</span><span style="color: #7A6E64; font-size: 16px">CRM, ads, spreadsheets, reports</span><span class="mono" style="color: #7A6E64; font-size: 12px">3-7 days</span><span style="font-size: 18px; font-weight: 600; text-align: right">from $280 <span class="arr" aria-hidden="true">→</span></span></a><a href="#contacts" class="svc" style="display: grid; grid-template-columns: 56px minmax(0, 1.3fr) minmax(0, 1.3fr) minmax(0, .8fr) minmax(0, .9fr); gap: 20px; align-items: baseline; padding: 30px 24px; border-radius: 28px; text-decoration: none; color: #2B2420">
+<span class="mono" style="font-size: 12px; color: #8A5E33">04</span><span style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 34px; line-height: 1.05; font-weight: 500">Mobile app</span><span style="color: #7A6E64; font-size: 16px">MVP → App Store, Google Play, RuStore</span><span class="mono" style="color: #7A6E64; font-size: 12px">6-10 weeks</span><span style="font-size: 18px; font-weight: 600; text-align: right">from $3,900 <span class="arr" aria-hidden="true">→</span></span></a><a href="#contacts" class="svc" style="display: grid; grid-template-columns: 56px minmax(0, 1.3fr) minmax(0, 1.3fr) minmax(0, .8fr) minmax(0, .9fr); gap: 20px; align-items: baseline; padding: 30px 24px; border-radius: 28px; text-decoration: none; color: #2B2420">
+<span class="mono" style="font-size: 12px; color: #8A5E33">05</span><span style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 34px; line-height: 1.05; font-weight: 500">Marketing for clinics</span><span style="color: #7A6E64; font-size: 16px">PPC, SEO, maps listings, landing pages</span><span class="mono" style="color: #7A6E64; font-size: 12px">live in 5-7 days</span><span style="font-size: 18px; font-weight: 600; text-align: right">from $250/mo <span class="arr" aria-hidden="true">→</span></span></a></div></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 24px">
+<div class="rv" style="border-radius: 36px; padding: 40px; background: linear-gradient(145deg, #D8BC9C, #B08A68); color: #FBF8F3"><div style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 36px; font-weight: 500">Demo <span style="font-style: italic">before you pay</span></div><div style="margin-top: 10px; font-size: 16px; opacity: .9">We show a prototype on your own data</div></div>
+<div class="rv" style="border-radius: 36px; padding: 40px; background: #F1E9DE"><div style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 36px; font-weight: 500">Pay <span style="font-style: italic; color: #8A5E33">in stages</span></div><div style="margin-top: 10px; font-size: 16px; color: #7A6E64">Pay for each finished stage</div></div>
+<div class="rv" style="border-radius: 36px; padding: 40px; background: #F1E9DE"><div style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 36px; font-weight: 500">Fixed quote <span style="font-style: italic; color: #8A5E33">in the contract</span></div><div style="margin-top: 10px; font-size: 16px; color: #7A6E64">The price doesn’t creep up*</div></div>
+</div>
+<p style="margin: 0; font-size: 13px; color: #7A6E64">* Servers, paid third-party services and requirements beyond the agreed scope are not included in the quote.</p>
+</div>
+</section>
+
+<section data-name="Comparison" style="max-width: 1240px; margin: 0 auto; padding: 40px 32px 160px; display: flex; flex-direction: column; gap: 56px">
+<h2 class="rv" style="font-size: clamp(44px, 5.4vw, 84px); line-height: .95; max-width: 960px">Why not an in-house developer <span style="font-style: italic; color: #8A5E33">or an agency</span></h2>
+<div class="rv" style="overflow-x: auto">
+<table class="cmp"><thead><tr class="mono" style="font-size: 11px; letter-spacing: .14em; color: #7A6E64"><th></th><th style="color: #8A5E33">TEMNOV[analytics]</th><th>In-house developer</th><th>Typical agency</th></tr></thead><tbody><tr><td style="color: #7A6E64">Understands the business from inside</td><td data-l="TEMNOV[analytics]" style="color: #2B2420; font-weight: 600; background: #EADFD1">Yes - we run a business ourselves</td><td data-l="In-house developer" style="color: #8C8178">No</td><td data-l="Typical agency" style="color: #8C8178">Rarely</td></tr><tr><td style="color: #7A6E64">Marketing and development in one team</td><td data-l="TEMNOV[analytics]" style="color: #2B2420; font-weight: 600; background: #EADFD1">Yes</td><td data-l="In-house developer" style="color: #8C8178">No</td><td data-l="Typical agency" style="color: #8C8178">Partly</td></tr><tr><td style="color: #7A6E64">AI agents and automation</td><td data-l="TEMNOV[analytics]" style="color: #2B2420; font-weight: 600; background: #EADFD1">Core focus</td><td data-l="In-house developer" style="color: #8C8178">Depends on the person</td><td data-l="Typical agency" style="color: #8C8178">As an add-on</td></tr><tr><td style="color: #7A6E64">Salary, taxes, vacations</td><td data-l="TEMNOV[analytics]" style="color: #2B2420; font-weight: 600; background: #EADFD1">None</td><td data-l="In-house developer" style="color: #8C8178">Your cost</td><td data-l="Typical agency" style="color: #8C8178">None</td></tr></tbody></table>
+</div>
+</section>
+
+<section id="faq" data-name="FAQ" style="max-width: 960px; margin: 0 auto; padding: 80px 32px var(--sp); display: flex; flex-direction: column; gap: 40px">
+<h2 class="rv" style="font-size: clamp(48px, 6vw, 92px); line-height: .95">FAQ <span style="font-style: italic; color: #8A5E33">before we start</span></h2>
+<div class="rv"><details class="fq"><summary><span>What does it cost and what drives the price?</span><span class="pm" aria-hidden="true">+</span></summary><p>Scope and integrations. After a short audit we give a fixed quote and put it in the contract. Servers, paid third-party services (AI models, CRM licenses) and extra work beyond the agreed scope are billed separately.</p></details><details class="fq"><summary><span>How long does launch take?</span><span class="pm" aria-hidden="true">+</span></summary><p>AI front desk or bot - from 2 weeks, Mini App - 2-4 weeks, an automation flow - 3-7 days, a mobile app - 6-10 weeks to the first version. We fix the exact timeline after the audit.</p></details><details class="fq"><summary><span>Will I have to change my software?</span><span class="pm" aria-hidden="true">+</span></summary><p>No. We plug into what you already use: CRM, clinic software, iiko, POS, messengers.</p></details><details class="fq"><summary><span>Won’t the AI say something it shouldn’t?</span><span class="pm" aria-hidden="true">+</span></summary><p>We set hard limits: the bot never diagnoses and never quotes a price without an exam. Tricky questions go straight to a human.</p></details><details class="fq"><summary><span>Do you only work with clinics?</span><span class="pm" aria-hidden="true">+</span></summary><p>No. Healthcare, cafés and restaurants, salons, service businesses - anywhere leads and time get lost.</p></details><details class="fq"><summary><span>Who will run my project?</span><span class="pm" aria-hidden="true">+</span></summary><p>Valerii personally as solution architect, plus our in-house team: marketing, PPC, SEO, design, development.</p></details></div>
+</section>
+
+<footer id="contacts" data-name="Contact" onMouseMove="{{ctaMove}}" onMouseLeave="{{ctaLeave}}" style="position: relative; overflow: hidden; background: #EDE4D8">
+<div class="blob" aria-hidden="true" style="width: 760px; height: 760px; left: 10%; top: -200px; background: #E4CBB0"></div>
+<div class="blob" aria-hidden="true" style="width: 600px; height: 600px; right: 0; bottom: -260px; background: #F3E8DA; animation-delay: -10s"></div>
+<div style="position: relative; max-width: 1240px; margin: 0 auto; padding: var(--sp) 32px 100px; display: flex; flex-direction: column; align-items: center; gap: 48px; text-align: center">
+<h2 style="font-size: clamp(72px, 12vw, 200px); line-height: .85; letter-spacing: -0.03em">Let’s<br><span style="font-style: italic; color: #8A5E33">talk</span></h2>
+<p style="margin: 0; font-size: 19px; line-height: 1.6; color: #7A6E64; max-width: 480px">Describe your task in a couple of words - we’ll reply with a solution.</p>
+<a ref="{{magRef}}" href="https://t.me/Valerii_temnov" class="pebble mag" style="width: 200px; height: 200px; flex-direction: column; gap: 4px; font-size: 17px; transition: transform .4s cubic-bezier(.2,.9,.2,1), color .5s"><span style="font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 26px">Message</span><span>on Telegram</span></a>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 40px; font-size: 16px">
+<a href="tel:+79995227652" class="uline" style="display: inline-flex; align-items: center; gap: 10px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8A5E33" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h3.5l1.8 4.4-2.2 1.4a11 11 0 0 0 5.1 5.1l1.4-2.2L19 14.5V18a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>+7 999 522-76-52</a>
+<a href="mailto:lemengst@gmail.com" class="uline" style="display: inline-flex; align-items: center; gap: 10px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8A5E33" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>lemengst@gmail.com</a>
+<a href="https://t.me/Valerii_temnov" class="uline" style="display: inline-flex; align-items: center; gap: 10px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8A5E33" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4 3 11l6.5 2.2L18 7.5l-6.3 7.3L16.5 20z"/><path d="M9.5 13.2V19l2.6-2.8"/></svg>@VALERII_TEMNOV</a>
+</div>
+</div>
+<div style="position: relative; max-width: 1240px; margin: 0 auto; padding: 30px 32px; font-size: 13px; color: #7A6E64; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap"><span>© 2026 TEMNOV[analytics] · Sole proprietor Valerii E. Temnov · Tax ID (INN) 236803945661</span><a href="../privacy.html" class="uline" style="font-size: 13px">Privacy policy (in Russian)</a><span style="font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 16px">Automation · marketing · app development</span></div>
+</footer>
+
+</div>
+</template>
+<div id="app"></div>
+<noscript><p style="padding:40px;font-family:sans-serif">Please enable JavaScript. Contact: <a href="https://t.me/Valerii_temnov">@Valerii_temnov</a>, +7 999 522-76-52.</p></noscript>
+<script>
+/* Мини-рантайм: шаблон с {{дырками}}, sc-if, sc-for, onX и ref - без сборщика. */
+(function () {
+  var EVT = { onclick: 'click', oninput: 'input', onchange: 'change', onmousemove: 'mousemove', onmouseenter: 'mouseenter', onmouseleave: 'mouseleave' };
+  var HOLE = /\{\{\s*([\w.$]+)\s*\}\}/g;
+  var ONE = /^\{\{\s*([\w.$]+)\s*\}\}$/;
+  function DCLogic(props) { this.props = props || {}; this.state = {}; }
+  DCLogic.prototype.setState = function (o) {
+    Object.assign(this.state, typeof o === 'function' ? o(this.state) : o);
+    var self = this; if (!self._q) { self._q = true; requestAnimationFrame(function () { self._q = false; self._render(); }); }
+  };
+  DCLogic.prototype.forceUpdate = function () { this._render(); };
+  window.DCLogic = DCLogic;
+
+  function get(scopes, path) {
+    var parts = path.split('.');
+    for (var i = scopes.length - 1; i >= 0; i--) {
+      if (scopes[i] && parts[0] in scopes[i]) { var v = scopes[i]; for (var k = 0; k < parts.length; k++) { if (v == null) return ''; v = v[parts[k]]; } return v; }
+    }
+    if (parts[0] === 'true') return true; if (parts[0] === 'false') return false;
+    return '';
+  }
+  function fill(tpl, scopes) { return tpl.replace(HOLE, function (_, p) { var v = get(scopes, p); return v == null ? '' : String(v); }); }
+
+  function mount(Comp, tplEl, root) {
+    var comp = new Comp({}); var binds = []; var vals = {};
+    function scopesOf(local) { return [vals].concat(local); }
+    function walk(node, local) {
+      if (node.nodeType === 3) {
+        if (node.nodeValue.indexOf('{{') >= 0) { var t = node.nodeValue; binds.push(function () { var s = fill(t, scopesOf(local)); if (node.nodeValue !== s) node.nodeValue = s; }); }
+        return;
+      }
+      if (node.nodeType !== 1) return;
+      var tag = node.tagName.toLowerCase();
+      if (tag === 'sc-for') {
+        var listP = (node.getAttribute('list') || '').replace(ONE, '$1'); var as = node.getAttribute('as') || 'item';
+        var inner = node.innerHTML; var box = document.createElement('span'); box.style.display = 'contents';
+        node.parentNode.replaceChild(box, node); var last = null;
+        binds.push(function () {
+          var list = get(scopesOf(local), listP) || [];
+          var key = JSON.stringify(list.map(function (x) { var o = {}; for (var k in x) if (typeof x[k] !== 'function') o[k] = x[k]; return o; }));
+          if (key === last) return; last = key; box.innerHTML = '';
+          list.forEach(function (item, i) {
+            var t = document.createElement('template'); t.innerHTML = inner; var frag = t.content;
+            var sc = {}; sc[as] = item; sc.$index = i;
+            var loc = local.concat([sc]); var start = binds.length;
+            Array.prototype.slice.call(frag.childNodes).forEach(function (c) { walk(c, loc); });
+            var mine = binds.splice(start); mine.forEach(function (b) { b(); });
+            box.appendChild(frag);
+          });
+        });
+        return;
+      }
+      if (tag === 'sc-if') {
+        var condP = (node.getAttribute('value') || '').replace(ONE, '$1'); var box2 = document.createElement('div'); box2.style.display = 'contents';
+        while (node.firstChild) box2.appendChild(node.firstChild);
+        node.parentNode.replaceChild(box2, node);
+        Array.prototype.slice.call(box2.childNodes).forEach(function (c) { walk(c, local); });
+        binds.push(function () { box2.style.display = get(scopesOf(local), condP) ? 'contents' : 'none'; });
+        return;
+      }
+      Array.prototype.slice.call(node.attributes).forEach(function (a) {
+        var n = a.name.toLowerCase(), v = a.value;
+        if (n.indexOf('hint-') === 0) { node.removeAttribute(a.name); return; }
+        if (EVT[n] && ONE.test(v)) {
+          var p = v.replace(ONE, '$1'); node.removeAttribute(a.name);
+          node.addEventListener(EVT[n], function (e) { var f = get(scopesOf(local), p); if (typeof f === 'function') f(e); });
+          return;
+        }
+        if (n === 'ref' && ONE.test(v)) { var rp = v.replace(ONE, '$1'); node.removeAttribute('ref'); binds.push(function () { if (!node._r) { node._r = 1; var f = get(scopesOf(local), rp); if (typeof f === 'function') f(node); } }); return; }
+        if (v.indexOf('{{') >= 0) {
+          node.removeAttribute(a.name);
+          binds.push(function () {
+            var single = ONE.test(v); var val = single ? get(scopesOf(local), v.replace(ONE, '$1')) : fill(v, scopesOf(local));
+            if (n === 'value') { if (node.value !== String(val)) node.value = val; }
+            else if (n === 'checked') { node.checked = !!val; }
+            else { var s = val == null ? '' : String(val); if (node.getAttribute(a.name) !== s) node.setAttribute(a.name, s); }
+          });
+        }
+      });
+      Array.prototype.slice.call(node.childNodes).forEach(function (c) { walk(c, local); });
+    }
+    comp._render = function () { vals = comp.renderVals() || {}; for (var i = 0; i < binds.length; i++) binds[i](); };
+    var frag = tplEl.content.cloneNode(true);
+    vals = comp.renderVals() || {};
+    Array.prototype.slice.call(frag.childNodes).forEach(function (c) { walk(c, []); });
+    root.appendChild(frag);
+    comp._render();
+    if (comp.componentDidMount) comp.componentDidMount();
+  }
+  window.mountDC = mount;
+})();
+
+class Component extends DCLogic {
+constructor(p){ super(p); this.state = { leads: 300, missed: 15, check: 60, hover: -1, open: false, compact: false, sec: 'Home', qStep: 0, qSphere: '', qTask: '', qName: '', qPhone: '', qOk: true, qErr: '', mob: false,
+dir: { green: Array(30).fill(0), blue: Array(30).fill(0), orange: Array(30).fill(0), red: Array(30).fill(0), yellow: Array(30).fill(0) }, dn: [1765747, 473828, 44034, 2145] }; }
+componentDidMount(){
+this.t3 = setInterval(() => {
+const amp = { green: 22, blue: 8, orange: 3, red: 2, yellow: 1 };
+const d = {}; for (const k in this.state.dir) { d[k] = this.state.dir[k].slice(1).concat([(Math.random() * 2 - 1) * amp[k]]); }
+const dn = this.state.dn.map((n, i) => n + Math.round((0.5 + Math.random()) * [900, 260, 40, 6][i]));
+this.setState({ dir: d, dn: dn });
+}, 1100);
+this.onScroll = () => { const c = (window.scrollY || 0) > 140; if (c !== this.state.compact) this.setState({ compact: c }); };
+window.addEventListener('scroll', this.onScroll, { passive: true });
+try {
+this.io = new IntersectionObserver((es) => { es.forEach((e) => { if (e.isIntersecting) { const n = e.target.getAttribute('data-name'); if (n && n !== this.state.sec) this.setState({ sec: n }); } }); }, { rootMargin: '-45% 0px -50% 0px' });
+document.querySelectorAll('[data-name]').forEach((el) => this.io.observe(el));
+} catch (e) {}
+this.startCanvas();
+try { this.rio = new IntersectionObserver((es) => { es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); this.rio.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+document.querySelectorAll('.rv').forEach((el) => this.rio.observe(el)); } catch (e) { document.querySelectorAll('.rv').forEach((el) => el.classList.add('in')); }
+}
+componentWillUnmount(){ clearInterval(this.t3); window.removeEventListener('scroll', this.onScroll); if (this.io) this.io.disconnect(); cancelAnimationFrame(this.raf); }
+startCanvas(){
+const cv = this.cv; if (!cv || !cv.getContext) return;
+const ctx = cv.getContext('2d'); const dpr = Math.min(window.devicePixelRatio || 1, 2);
+let W = 0, H = 0; const size = () => { const r = cv.getBoundingClientRect(); W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+size(); this.mouse = { x: -999, y: -999 }; let t = 0;
+const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+this.heroVis = true; try { this.hio = new IntersectionObserver((es) => { this.heroVis = es[0].isIntersecting; }); this.hio.observe(cv); } catch (e) {}
+const tick = () => {
+if (!this.heroVis || document.hidden) { this.raf = requestAnimationFrame(tick); return; }
+const r = cv.getBoundingClientRect(); if (Math.abs(r.width - W) > 2 || Math.abs(r.height - H) > 2) size();
+ctx.clearRect(0, 0, W, H); if (!reduce) t += 0.006;
+const N = W < 760 ? 12 : 22; const STEP = W < 760 ? 16 : 8;
+for (let k = 0; k < N; k++) {
+const y0 = H * 0.18 + k * (H * 0.7 / N);
+ctx.beginPath();
+for (let x = 0; x <= W + STEP; x += STEP) {
+const dm = Math.hypot(x - this.mouse.x, y0 - this.mouse.y);
+const lift = dm < 260 ? (1 - dm / 260) * 46 : 0;
+const y = y0 + Math.sin(x * 0.004 + t * 2 + k * 0.35) * (18 + k * 1.4) + Math.sin(x * 0.011 - t * 1.3 + k) * 6 - lift;
+if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+}
+ctx.strokeStyle = 'rgba(138,94,51,' + (0.05 + 0.10 * Math.sin(k / N * Math.PI)).toFixed(3) + ')'; ctx.lineWidth = 1; ctx.stroke();
+}
+this.raf = requestAnimationFrame(tick);
+};
+tick();
+}
+renderVals() {
+const { leads, missed, check, hover, open, compact, sec } = this.state;
+const lost = Math.round(leads * missed / 100); const loss = lost * check;
+const fmt = (n) => n.toLocaleString('en-US');
+const dd = this.state.dir;
+const base = { green: [560, 405], blue: [668, 596], orange: [684, 664], red: [685, 674], yellow: [686, 680] };
+const Y = (k) => dd[k].map((n, i) => base[k][0] + (base[k][1] - base[k][0]) * Math.pow(i / 29, 1.2) + n);
+const P = (a) => 'M' + a.map((y, i) => (219 + i * 1005 / 29).toFixed(1) + ' ' + y.toFixed(1)).join(' L');
+const dn = this.state.dn;
+const full = open || !compact;
+const nav = {};
+for (let i = 0; i < 5; i++) nav['navHover' + i] = () => this.setState({ hover: i });
+const q = this.state;
+const SPH = ['Clinic', 'Café / restaurant', 'Salon / studio', 'Other'];
+const TSK = ['Losing leads', 'Expensive ads', 'Manual routine', 'Need an app'];
+const qv = {
+qS0: q.qStep === 0, qS1: q.qStep === 1, qS2: q.qStep === 2, qS3: q.qStep === 3,
+qDots: [0, 1, 2].map((i) => ({ bg: i <= Math.min(q.qStep, 2) ? '#8A5E33' : '#D8C3A8' })),
+qSpheres: SPH.map((l) => ({ label: l, pick: () => this.setState({ qSphere: l, qStep: 1 }) })),
+qTasks: TSK.map((l) => ({ label: l, pick: () => this.setState({ qTask: l, qStep: 2 }) })),
+qBack: () => this.setState({ qStep: Math.max(0, q.qStep - 1), qErr: '' }),
+qName: q.qName, qPhone: q.qPhone, qOk: q.qOk, qErr: q.qErr,
+setQName: (e) => this.setState({ qName: e.target.value }), setQPhone: (e) => this.setState({ qPhone: e.target.value }),
+toggleQOk: () => this.setState({ qOk: !q.qOk }),
+qSendOp: (q.qName.trim() && q.qPhone.trim() && q.qOk) ? 1 : 0.55,
+qSend: () => { if (!q.qName.trim() || !q.qPhone.trim()) return this.setState({ qErr: 'Enter your name and contact' }); if (!q.qOk) return this.setState({ qErr: 'Please agree to data processing' }); const msg = 'Free audit request\nName: ' + q.qName + '\nContact: ' + q.qPhone + '\nIndustry: ' + q.qSphere + '\nTask: ' + q.qTask; try { navigator.clipboard.writeText(msg); } catch (e) {} try { window.open('https://t.me/Valerii_temnov', '_blank'); } catch (e) {} this.setState({ qStep: 3, qErr: '' }); },
+qSummary: (q.qSphere + ' · ' + q.qTask).toLowerCase()
+};
+const mo = this.state.mob;
+const mv = { burgerCls: mo ? 'burger x' : 'burger', sheetCls: mo ? 'sheet open' : 'sheet', mobOpen: mo ? 'true' : 'false', sheetHidden: mo ? 'false' : 'true',
+toggleMob: () => this.setState({ mob: !this.state.mob }), closeMob: () => this.setState({ mob: false }) };
+return Object.assign(nav, qv, mv, {
+leads, missed, check, checkFmt: fmt(check), lostLeads: fmt(lost), lossFmt: fmt(loss), yearFmt: fmt(loss * 12),
+setLeads: (e) => this.setState({ leads: +e.target.value }), setMissed: (e) => this.setState({ missed: +e.target.value }), setCheck: (e) => this.setState({ check: +e.target.value }),
+dirP: { green: P(Y('green')), blue: P(Y('blue')), orange: P(Y('orange')), red: P(Y('red')), yellow: P(Y('yellow')), gy: Y('green')[29].toFixed(1) },
+dirN: { a: fmt(dn[0]), b: fmt(dn[1]), c: fmt(dn[2]), d: fmt(dn[3]) },
+navOpen: () => this.setState({ open: true }), navClose: () => this.setState({ open: false, hover: -1 }),
+navW: full ? '900px' : '560px', menuW: full ? '520px' : '0px', menuOp: full ? 1 : 0, islandW: full ? '0px' : '150px', islandOp: full ? 0 : 1,
+hoverX: (Math.max(hover, 0) * 104) + 'px', hoverOp: hover >= 0 ? 1 : 0, sectionName: sec,
+canvasRef: (el) => { this.cv = el; }, tiltRef: (el) => { this.tilt = el; }, magRef: (el) => { this.mag = el; },
+heroMove: (e) => { const r = e.currentTarget.getBoundingClientRect(); const x = e.clientX - r.left, y = e.clientY - r.top;
+if (this.mouse) { const c = this.cv && this.cv.getBoundingClientRect(); if (c) { this.mouse.x = e.clientX - c.left; this.mouse.y = e.clientY - c.top; } }
+if (this.tilt) { const rx = ((y / r.height) - .5) * -10, ry = ((x / r.width) - .5) * 14; this.tilt.style.transform = 'rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg)'; } },
+spot: (e) => { const el = e.currentTarget, r = el.getBoundingClientRect(); el.style.setProperty('--mx', (e.clientX - r.left) + 'px'); el.style.setProperty('--my', (e.clientY - r.top) + 'px'); },
+ctaMove: (e) => { if (!this.mag) return; const r = this.mag.getBoundingClientRect(); const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2); const d = Math.hypot(dx, dy);
+const k = d < 320 ? 0.35 : 0; this.mag.style.transform = 'translate(' + (dx * k).toFixed(1) + 'px,' + (dy * k).toFixed(1) + 'px) scale(' + (d < 120 ? 1.08 : 1) + ')'; },
+ctaLeave: () => { if (this.mag) this.mag.style.transform = 'none'; }
+});
+}
+}
+
+
+mountDC(Component, document.getElementById('tpl'), document.getElementById('app'));
+</script>
+</body>
+</html>
