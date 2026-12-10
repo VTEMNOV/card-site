@@ -284,7 +284,7 @@ table.cmp{min-width:0 !important}table.cmp thead{display:none}table.cmp tr{displ
 <div style="font-size: 16px; color: #7A6E64">в неделю, после запуска ИИ-администратора</div></div><div class="rv" style="display: flex; flex-direction: column; gap: 16px; padding: clamp(28px, 6vw, 48px); border-radius: 36px; background: #F1E9DE">
 <div class="mono" style="font-size: 11px; letter-spacing: .14em; color: #8A5E33">Время администратора на рутину</div>
 <div style="display: flex; align-items: baseline; gap: 22px; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500"><span style="font-size: clamp(40px, 9vw, 64px); color: #B9A48D; text-decoration: line-through; text-decoration-thickness: 1px; white-space: nowrap">8 ч</span><span style="font-size: 30px; color: #8A5E33">→</span><span style="font-size: clamp(72px, 20vw, 112px); line-height: .9; color: #2B2420; white-space: nowrap">5 ч</span></div>
-<div style="font-size: 16px; color: #7A6E64">в день, после автоматизации на n8n</div></div></div>
+<div style="font-size: 16px; line-height: 1.6; color: #7A6E64">в день. Напоминания, подтверждения записей и ответы на типовые вопросы взяли на себя ИИ-инструменты - у администратора освободилось 3 часа на пациентов</div></div></div>
 </section>
 
 <section id="calc" data-name="Калькулятор" style="position: relative; overflow: hidden">
@@ -312,7 +312,6 @@ table.cmp{min-width:0 !important}table.cmp thead{display:none}table.cmp tr{displ
 <div class="mono" style="font-size: 11px; letter-spacing: .18em; color: #8A5E33">Бесплатно · 30 минут</div>
 <h2 style="font-size: clamp(44px, 5vw, 80px); line-height: .95">Разбор вашего <span style="font-style: italic; color: #8A5E33">бизнеса</span></h2>
 <p style="margin: 0; font-size: 18px; line-height: 1.65; color: #7A6E64; max-width: 440px">Покажем, где теряются заявки и деньги, и что из этого можно автоматизировать в первую очередь. Без обязательств.</p>
-<div style="display: flex; gap: 8px; padding-top: 8px"><sc-for list="{{qDots}}" as="d" hint-placeholder-count="3"><span style="height: 4px; width: 48px; border-radius: 2px; background: {{d.bg}}; transition: background .4s"></span></sc-for></div>
 </div>
 <div style="position: relative; flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
 <sc-if value="{{qS0}}" hint-placeholder-val="{{true}}">
@@ -352,7 +351,7 @@ table.cmp{min-width:0 !important}table.cmp thead{display:none}table.cmp tr{displ
 <blockquote style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(38px, 4.4vw, 64px); line-height: 1.05; font-weight: 500">«Всё, что предлагаю вам, я сначала <span style="font-style: italic; color: #8A5E33">проверил на своих деньгах.</span>»</blockquote>
 <div style="font-size: 16px; color: #7A6E64">Валерий Темнов · CEO ORTHO FRIENDS CLINIC · основатель TEMNOV[analytics]</div>
 <div style="display: flex; flex-wrap: wrap; gap: 36px; font-size: 13px; color: #7A6E64">
-<div><div style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 30px; color: #2B2420">2011</div>продажи</div><div><div style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 30px; color: #2B2420">2020</div>медмаркетинг</div><div><div style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 30px; color: #2B2420">2022</div>своя клиника</div><div><div style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 30px; color: #2B2420">2024</div>команда</div><div><div style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 30px; font-style: italic; color: #8A5E33">2026</div>AI-продукты</div>
+<div><div style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 30px; color: #2B2420">2015</div>НЛП</div><div><div style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 30px; color: #2B2420">2020</div>медмаркетинг</div><div><div style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 30px; color: #2B2420">2022</div>своя клиника</div><div><div style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 30px; color: #2B2420">2024</div>digital-команда</div><div><div style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 30px; font-style: italic; color: #8A5E33">2026</div>AI-продукты</div>
 </div>
 </div>
 </div>
@@ -403,10 +402,10 @@ table.cmp{min-width:0 !important}table.cmp thead{display:none}table.cmp tr{displ
 <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 40px; font-size: 16px">
 <a href="tel:+79995227652" class="uline" style="display: inline-flex; align-items: center; gap: 10px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8A5E33" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h3.5l1.8 4.4-2.2 1.4a11 11 0 0 0 5.1 5.1l1.4-2.2L19 14.5V18a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>+7 999 522-76-52</a>
 <a href="mailto:lemengst@gmail.com" class="uline" style="display: inline-flex; align-items: center; gap: 10px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8A5E33" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>lemengst@gmail.com</a>
-<a href="https://t.me/Valerii_temnov" class="uline" style="display: inline-flex; align-items: center; gap: 10px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8A5E33" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4 3 11l6.5 2.2L18 7.5l-6.3 7.3L16.5 20z"/><path d="M9.5 13.2V19l2.6-2.8"/></svg>@Valerii_temnov</a>
+<a href="https://t.me/Valerii_temnov" class="uline" style="display: inline-flex; align-items: center; gap: 10px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8A5E33" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4 3 11l6.5 2.2L18 7.5l-6.3 7.3L16.5 20z"/><path d="M9.5 13.2V19l2.6-2.8"/></svg>@VALERII_TEMNOV</a>
 </div>
 </div>
-<div style="position: relative; max-width: 1240px; margin: 0 auto; padding: 30px 32px; font-size: 13px; color: #7A6E64; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap"><span>© 2026 TEMNOV[analytics] · ИП Темнов Валерий Эдуардович · ИНН 236803945661</span><a href="privacy.html" class="uline" style="font-size: 13px">Политика конфиденциальности</a><span style="font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 16px">ИИ · автоматизация · маркетинг</span></div>
+<div style="position: relative; max-width: 1240px; margin: 0 auto; padding: 30px 32px; font-size: 13px; color: #7A6E64; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap"><span>© 2026 TEMNOV[analytics] · ИП Темнов Валерий Эдуардович · ИНН 236803945661</span><a href="privacy.html" class="uline" style="font-size: 13px">Политика конфиденциальности</a><span style="font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 16px">Автоматизация · маркетинг · разработка приложений</span></div>
 </footer>
 
 </div>
